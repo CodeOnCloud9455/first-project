@@ -13,12 +13,14 @@ const app = express();
 
 // ==========================================
 // CORS
-// ==========================================
+// =========================================
 
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL,
-  
+    origin: [
+      "http://localhost:3000",
+      "https://chatbot-x-gamma.vercel.app"
+    ],
     credentials: true,
   })
 );
