@@ -34,7 +34,7 @@ app.use(cookieParser());
 // ==========================================
 
 app.use("/api/auth", authRouter);
-app.use("/api/chat", chatRouter);
+app.use("/api/", chatRouter);
 
 // ==========================================
 // HEALTH CHECK
