@@ -4,7 +4,6 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 
 import connectDB from "./utils/db.js";
-
 import chatRouter from "./routes/chat.route.js";
 import authRouter from "./routes/auth.route.js";
 
@@ -18,11 +17,11 @@ const app = express();
 
 app.use(
   cors({
-    origin: " http://localhost:3000",
+    origin: process.env.FRONTEND_URL,
+  
     credentials: true,
   })
 );
-
 // ==========================================
 // MIDDLEWARE
 // ==========================================
@@ -35,7 +34,7 @@ app.use(cookieParser());
 // ==========================================
 
 app.use("/api/auth", authRouter);
-app.use("/api", chatRouter);
+app.use("/api/chat", chatRouter);
 
 // ==========================================
 // HEALTH CHECK
